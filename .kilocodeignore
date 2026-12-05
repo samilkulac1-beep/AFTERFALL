@@ -1,0 +1,20 @@
+# Godot çalıştırılabilir dosyaları ve önbellek
+godot/
+afterfall_oyun/.godot/
+*.import
+
+# Ağır medya ve 3D varlık dosyaları (ajan bunları okuyamaz, sadece yavaşlar)
+*.glb
+*.gltf
+*.fbx
+*.blend
+*.png
+*.jpg
+*.jpeg
+*.exr
+*.wav
+*.ogg
+*.mp3
+
+# Git klasörü
+.git/

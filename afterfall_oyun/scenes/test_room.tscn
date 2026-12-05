@@ -1,0 +1,81 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+
+[sub_resource type="Environment" id="env_room"]
+background_mode = 1
+background_color = Color(0.32, 0.36, 0.42, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.74, 0.8, 1)
+ambient_light_energy = 0.7
+
+[sub_resource type="StandardMaterial3D" id="mat_floor"]
+albedo_color = Color(0.24, 0.26, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_wall"]
+albedo_color = Color(0.55, 0.54, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_obstacle"]
+albedo_color = Color(0.72, 0.42, 0.3, 1)
+
+[node name="TestRoom" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_room")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, 0, -0.707107, -0.5, 0.707107, -0.5, 0.5, 0.707107, 0.5, 0, 8, 0)
+shadow_enabled = true
+
+[node name="Level" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+size = Vector3(12, 0.3, 12)
+use_collision = true
+material = SubResource("mat_floor")
+
+[node name="Wall_N" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.15)
+size = Vector3(12.6, 3, 0.3)
+use_collision = true
+material = SubResource("mat_wall")
+
+[node name="Wall_S" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 6.15)
+size = Vector3(12.6, 3, 0.3)
+use_collision = true
+material = SubResource("mat_wall")
+
+[node name="Wall_E" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, 1.5, 0)
+size = Vector3(0.3, 3, 12)
+use_collision = true
+material = SubResource("mat_wall")
+
+[node name="Wall_W" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, 1.5, 0)
+size = Vector3(0.3, 3, 12)
+use_collision = true
+material = SubResource("mat_wall")
+
+[node name="Obstacle_A" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -2)
+size = Vector3(1.5, 1, 1.5)
+use_collision = true
+material = SubResource("mat_obstacle")
+
+[node name="Obstacle_B" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 2)
+size = Vector3(1, 2, 1)
+use_collision = true
+material = SubResource("mat_obstacle")
+
+[node name="Obstacle_C" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 4)
+size = Vector3(2, 0.5, 1)
+use_collision = true
+material = SubResource("mat_obstacle")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
